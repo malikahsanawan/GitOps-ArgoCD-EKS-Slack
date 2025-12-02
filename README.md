@@ -23,7 +23,6 @@ npm run dev      # nodemon
 npm start        # plain node
 ```
 
----
 
 ## 2. Container Image
 
