@@ -1,0 +1,9 @@
+resources:
+  - ../base
+
+patches:
+  - target:
+      kind: Application
+      name: demo-app
+    path: patch-application.yaml
+

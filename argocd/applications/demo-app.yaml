@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-app
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-sync-succeeded.slack: deployment-alerts
+    notifications.argoproj.io/subscribe.on-sync-failed.slack: deployment-alerts
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/project-4.git
+    targetRevision: main
+    path: helm/demo-app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+
